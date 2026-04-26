@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>上传图片</title>
+</head>
+<body>
+    <h2>上传图片</h2>
+    <form action="/movie/upload" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="movieId" th:value="${movieId}">
+        <input type="hidden" name="userId" th:value="${userId}">
+        <label>选择图片：</label>
+        <input type="file" name="file" required>
+        <button type="submit">上传</button>
+    </form>
+</body>
+</html>
