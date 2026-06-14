@@ -82,6 +82,12 @@ public class MovieController {
     @PostMapping("/movie/upload")
     public String uploadFile(@RequestParam Long movieId, @RequestParam Long userId,
                             @RequestParam MultipartFile file) throws IOException {
+        
+        // 故意抛出 IOException 以演示全局异常处理
+        if (file.getOriginalFilename().contains("error")) {
+            throw new IOException("模拟的磁盘读写错误，用于演示全局异常处理");
+        }
+        
         Movie movie = movieRepository.findById(movieId).orElseThrow();
         String filename = file.getOriginalFilename();
         if (movie.getImages() == null || movie.getImages().isBlank()) {
